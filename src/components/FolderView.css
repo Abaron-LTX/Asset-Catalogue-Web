@@ -1,0 +1,442 @@
+.folder-view {
+  padding: 2rem 2rem 0 2rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Container for the arc layout */
+.folder-arc-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+/* Central headline/CTA area */
+.folder-view-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% - 150px));
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 34.22px;
+  align-items: center;
+  padding: 9.181px 24.204px;
+  width: 100%;
+  max-width: 920.592px;
+  box-sizing: border-box;
+}
+
+/* Decorative asterisk above title */
+.folder-view-asterisk {
+  font-family: 'Alex Brush', sans-serif;
+  font-size: 600px;
+  line-height: 0.7;
+  color: #342d2d;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: -100px; /* Overlap with line for better visual connection */
+  transform: translateY(95px); /* Position asterisk lower */
+}
+
+/* Decorative line above title */
+.folder-view-line {
+  width: 1020px;
+  height: 2px;
+  background-color: #342d2d;
+  max-width: 100%;
+  flex-shrink: 0;
+  margin-bottom: 20px; /* Space between line and title */
+}
+
+.folder-view-title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20.866px;
+  align-items: center;
+  width: 100%;
+  max-width: 920.592px;
+  flex-shrink: 0;
+}
+
+.folder-view-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: 75.116px;
+  line-height: 0.91;
+  color: #342d2d;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+  width: 100%;
+  max-width: 920.592px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.folder-view-date-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 918.922px;
+  gap: 237.034px;
+  font-family: 'Vollkorn', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 41.731px;
+  line-height: 1.066;
+  color: #342d2d;
+  text-transform: capitalize;
+  letter-spacing: 1.2519px;
+  flex-shrink: 0;
+}
+
+.folder-view-date {
+  margin: 0;
+  text-align: left;
+  width: 338.858px;
+}
+
+.folder-view-time {
+  margin: 0;
+  text-align: right;
+  width: 343.866px;
+  font-size: 41.731px;
+  text-transform: none;
+}
+
+.folder-view-item-count {
+  font-family: 'Vollkorn', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 41.731px;
+  line-height: 1.066;
+  color: #342d2d;
+  text-transform: capitalize;
+  letter-spacing: 1.2519px;
+  margin: 0;
+  text-align: center;
+  width: 338.858px;
+  flex-shrink: 0;
+}
+
+.folder-view-description {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: normal;
+  color: #342d2d;
+  text-align: center;
+  margin: 0;
+  width: 920.592px;
+  max-width: 920.592px;
+  display: block;
+  flex-shrink: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.download-all-button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 25.5px;
+  line-height: normal;
+  color: #342d2d;
+  text-align: center;
+  text-transform: uppercase;
+  background: transparent;
+  border: 2px solid #342d2d;
+  border-radius: 61.32325px;
+  padding: 7.65px 31.45px;
+  cursor: pointer;
+  position: relative;
+  backdrop-filter: blur(30.02px);
+  -webkit-backdrop-filter: blur(30.02px);
+  box-shadow: inset 2.004px 2.004px 8.016px 0px rgba(255, 255, 255, 0.34);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  pointer-events: auto;
+}
+
+.download-all-button:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.download-all-button:active {
+  transform: scale(0.98);
+}
+
+/* Arc container for folders - circular path foundation */
+/* Folders are positioned along the top half of a circle (9 o'clock to 3 o'clock via 12 o'clock) */
+/* Path data stored in CSS custom properties (--arc-angle, --arc-radius, etc.) for future animation */
+.folder-arc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Folder cards positioned along circular path */
+/* Each card is rotated to align with the circle tangent (perpendicular to radius) */
+.folder-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 162.45px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform-origin: center center;
+  margin-left: -81.225px; /* Half of width to center */
+  margin-top: -60.91875px; /* Half of height to center (for 4:3 ratio) */
+}
+
+/* Animated folder cards - continuously move clockwise along the arc */
+/* Animation is handled by JavaScript via requestAnimationFrame for smooth infinite movement */
+.folder-card-animated {
+  will-change: transform; /* Optimize for animation performance */
+}
+
+.folder-thumbnail {
+  width: 162.45px;
+  aspect-ratio: 4/3;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.folder-thumbnail:hover {
+  transform: scale(1.1);
+  z-index: 20;
+}
+
+.folder-icon {
+  font-size: 3rem;
+  opacity: 0.3;
+}
+
+.folder-thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .folder-arc-container {
+    height: 500px;
+  }
+  
+  .folder-view-center {
+    max-width: 90%;
+    padding: 8px 20px;
+  }
+  
+  .folder-view-asterisk {
+    font-size: 400px;
+  }
+  
+  .folder-view-line {
+    width: 800px;
+  }
+  
+  .folder-view-title {
+    font-size: 60px;
+    white-space: nowrap;
+  }
+  
+  .folder-view-date-time {
+    font-size: 32px;
+    gap: 150px;
+    max-width: 90%;
+  }
+  
+  .folder-view-date,
+  .folder-view-time {
+    width: auto;
+  }
+  
+  .folder-view-description {
+    font-size: 20px;
+    height: auto;
+  }
+  
+  .download-all-button {
+    font-size: 20.4px;
+    padding: 6.8px 25.5px;
+    border-radius: 51px;
+  }
+  
+  .folder-card {
+    width: 135.375px;
+    margin-left: -67.6875px;
+    margin-top: -50.765625px; /* Half of height for 4:3 ratio */
+  }
+  
+  .folder-thumbnail {
+    width: 135.375px;
+  }
+}
+
+@media (max-width: 768px) {
+  .folder-view {
+    padding: 1rem;
+  }
+  
+  .folder-arc-container {
+    height: 400px;
+  }
+  
+  .folder-view-center {
+    max-width: 95%;
+    padding: 6px 15px;
+    gap: 10px;
+  }
+  
+  .folder-view-title-section {
+    gap: 15px;
+  }
+  
+  .folder-view-asterisk {
+    font-size: 250px;
+  }
+  
+  .folder-view-line {
+    width: 600px;
+  }
+  
+  .folder-view-title {
+    font-size: 40px;
+    white-space: nowrap;
+  }
+  
+  .folder-view-date-time {
+    font-size: 22px;
+    gap: 80px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .folder-view-date,
+  .folder-view-time {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .folder-view-description {
+    font-size: 16px;
+    height: auto;
+  }
+  
+  .download-all-button {
+    font-size: 17px;
+    padding: 5.95px 21.25px;
+    border-radius: 42.5px;
+  }
+  
+  .folder-card {
+    width: 108.3px;
+    margin-left: -54.15px;
+    margin-top: -40.6125px; /* Half of height for 4:3 ratio */
+  }
+  
+  .folder-thumbnail {
+    width: 108.3px;
+  }
+  
+  .folder-icon {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Fallback to simplified grid on very small screens */
+  .folder-arc-container {
+    height: auto;
+    min-height: 400px;
+  }
+  
+  .folder-arc {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    padding: 2rem 0;
+    position: static;
+  }
+  
+  .folder-card {
+    position: static;
+    width: 100%;
+    margin: 0;
+    transform: none !important;
+  }
+  
+  .folder-thumbnail {
+    width: 100%;
+  }
+  
+  .folder-thumbnail:hover {
+    transform: translateY(-4px) scale(1.02) !important;
+  }
+  
+  .folder-view-center {
+    position: static;
+    transform: none;
+    margin-bottom: 2rem;
+    max-width: 100%;
+  }
+  
+  .folder-view-asterisk {
+    font-size: 150px;
+  }
+  
+  .folder-view-line {
+    width: 400px;
+  }
+  
+  .folder-view-title {
+    font-size: 32px;
+    white-space: nowrap;
+  }
+  
+  .folder-view-date-time {
+    font-size: 18px;
+    gap: 40px;
+  }
+  
+  .folder-view-description {
+    font-size: 14px;
+  }
+  
+  .download-all-button {
+    font-size: 15.3px;
+    padding: 5.1px 17px;
+    border-radius: 34px;
+  }
+}
